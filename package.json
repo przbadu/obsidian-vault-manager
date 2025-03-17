@@ -1,7 +1,7 @@
 {
   "name": "obsidian-vault-manager",
   "version": "1.0.0",
-  "description": "An Obsidian plugin to clean up, standardize, and improve your vault content",
+  "description": "An Obsidian plugin to clean up, standardize, and improve your vault content using multiple AI providers",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",
@@ -12,7 +12,8 @@
     "obsidian",
     "obsidian-plugin",
     "vault-management",
-    "note-standardization"
+    "note-standardization",
+    "ai-enhancement"
   ],
   "author": "Your Name",
   "license": "MIT",
@@ -28,6 +29,8 @@
     "typescript": "4.7.4"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.16.0",
+    "@google/generative-ai": "^0.2.0",
     "js-yaml": "^4.1.0",
     "openai": "^4.0.0"
   }

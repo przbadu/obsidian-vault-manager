@@ -1,96 +1,113 @@
-# Updated Installation Guide for Obsidian Vault Manager Plugin
+# Building the Modular Obsidian Vault Manager Plugin
 
-I've fixed all the TypeScript errors that were occurring during the build process. Let's go through the updated installation steps:
+This guide explains how to build and install the modular version of the Obsidian Vault Manager plugin.
 
-## Step 1: Create Plugin Directory Structure
+## Project Structure
 
-1. Create a new directory for your plugin:
+The plugin has been restructured into a modular architecture:
 
-```bash
-mkdir obsidian-vault-manager
-cd obsidian-vault-manager
+```
+src/
+  ├── main.ts              # Main plugin entry point
+  ├── models/
+  │   ├── interfaces.ts    # Shared interfaces
+  │   ├── constants.ts     # Constants and model configurations
+  │   └── types.ts         # Type definitions
+  ├── services/
+  │   ├── ai-service.ts    # AI service factory and base class
+  │   ├── file-service.ts  # File tracking and processing service
+  │   ├── utils.ts         # Utility functions
+  │   └── providers/
+  │       ├── openai.ts    # OpenAI implementation
+  │       ├── gemini.ts    # Google Gemini implementation
+  │       ├── claude.ts    # Anthropic Claude implementation
+  │       └── deepseek.ts  # Deepseek AI implementation
+  └── ui/
+      └── settings-tab.ts  # Settings tab UI component
 ```
 
-2. Create all required files:
-   - main.ts (Use the fixed TypeScript code provided)
-   - package.json (Use the updated version with added TypeScript types)
-   - manifest.json
-   - esbuild.config.mjs
-   - version-bump.mjs
-   - versions.json
-   - tsconfig.json
-   - styles.css
-   - note-template.md
+## Setup and Build
 
-## Step 2: Install Dependencies
+1. **Create the project directory structure**:
 
-The updated package.json now includes `@types/js-yaml`, which will resolve the type issues. Install all dependencies:
+   ```bash
+   mkdir -p obsidian-vault-manager/src/{models,services/providers,ui}
+   cd obsidian-vault-manager
+   ```
 
-```bash
-npm install
-```
+2. **Create the configuration files** in the root directory:
 
-## Step 3: Build the Plugin
+   - `package.json` - Dependencies and build scripts
+   - `tsconfig.json` - TypeScript configuration
+   - `esbuild.config.mjs` - Build configuration
+   - `manifest.json` - Obsidian plugin manifest
+   - `versions.json` - Version compatibility information
 
-```bash
-npm run build
-```
+3. **Create the source files** according to the structure above.
 
-This should now work without any TypeScript errors.
+4. **Install dependencies**:
 
-## Step 4: Install the Plugin in Obsidian
+   ```bash
+   npm install
+   ```
 
-### Method 1: Manual Installation
+5. **Build the plugin**:
 
-1. Create the plugin directory in your Obsidian vault:
+   ```bash
+   npm run build
+   ```
 
-```bash
-mkdir -p /path/to/your/vault/.obsidian/plugins/vault-manager
-```
+## Installation
 
-2. Copy the necessary files:
+1. **Create a plugin directory in your Obsidian vault**:
 
-```bash
-cp main.js manifest.json styles.css note-template.md /path/to/your/vault/.obsidian/plugins/vault-manager/
-```
+   ```bash
+   mkdir -p /path/to/your/vault/.obsidian/plugins/vault-manager
+   ```
 
-### Method 2: Using a Symbolic Link (For Development)
+2. **Copy the built files**:
 
-```bash
-# From your plugin development directory
-ln -s "$(pwd)" "/path/to/your/vault/.obsidian/plugins/vault-manager"
-```
+   ```bash
+   cp main.js manifest.json styles.css /path/to/your/vault/.obsidian/plugins/vault-manager/
+   ```
 
-## Step 5: Enable and Configure the Plugin
+3. **Enable the plugin in Obsidian**:
+   - Open Obsidian
+   - Go to Settings → Community plugins
+   - Enable "Vault Manager"
 
-1. Open Obsidian
-2. Go to Settings → Community plugins
-3. Enable "Vault Manager"
-4. Configure your OpenAI API key and other settings
+## Development Workflow
 
-## Key Changes Made to Fix TypeScript Errors
+For ongoing development:
 
-1. Added proper TypeScript interfaces for all object types:
-   - `VaultStats` for analysis statistics
-   - `ProcessStats` for cleanup process statistics
-   - `NoteSize` for note size tracking
-   - `ErrorInfo` for error reporting
-   - `TagCount` for tag counting with string indexing
+1. Make changes to your TypeScript files in the `src` directory
+2. Run `npm run dev` to start a development server that watches for changes
+3. Obsidian will automatically reload the plugin when changes are detected (if you used a symbolic link for development)
 
-2. Added proper type annotations to all methods and variables
+## Advantages of the Modular Structure
 
-3. Added type assertions where needed for array operations
+The modular architecture provides several benefits:
 
-4. Added proper error handling with type checking
+1. **Easier maintenance**: Each module has a single responsibility
+2. **Better extensibility**: Add new AI providers or features without modifying existing code
+3. **Improved testability**: Each module can be tested independently
+4. **Code organization**: Clean separation of concerns between UI, services, and models
+5. **Future-proofing**: Simplifies adding new features or changing implementations
 
-5. Added `@types/js-yaml` to fix the js-yaml module typing
+## Adding New AI Providers
 
-These changes ensure TypeScript type checking works correctly while preserving all the plugin's functionality.
+To add a new AI provider:
 
-## Troubleshooting
+1. Create a new file in `src/services/providers/`
+2. Implement the `AIService` interface
+3. Add the provider to the `LLMProvider` enum in `types.ts`
+4. Update the model configurations in `constants.ts`
+5. Add the provider to the `AIServiceFactory` in `ai-service.ts`
+6. Update the settings UI in `settings-tab.ts`
 
-If you encounter any issues after fixing the TypeScript errors:
+## Important Notes
 
-1. Make sure you're using the updated versions of all files
-2. Check that the `@types/js-yaml` package was correctly installed
-3. If any other type errors occur, you may need to add additional type declarations or assertions
+- The plugin now uses environment-specific AI SDKs that provide typings and proper error handling
+- File tracking automatically skips already processed files to prevent unnecessary API usage
+- Batch processing allows for concurrent operation with configurable batch sizes
+- The settings UI dynamically shows only the settings relevant to the selected AI provider
