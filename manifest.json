@@ -1,0 +1,10 @@
+{
+  "id": "vault-manager",
+  "name": "Vault Manager",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Automate cleanup, standardization, and improvement of your vault content using AI",
+  "author": "przbadu",
+  "authorUrl": "https://github.com/przbadu",
+  "isDesktopOnly": false
+}

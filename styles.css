@@ -1,0 +1,34 @@
+/* Add your plugin styles here */
+
+.vault-manager-notice {
+  font-weight: bold;
+}
+
+.vault-manager-progress {
+  margin-top: 8px;
+  padding: 4px;
+  background-color: var(--background-secondary);
+  border-radius: 4px;
+}
+
+.vault-manager-progress-bar {
+  height: 10px;
+  background-color: var(--interactive-accent);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.vault-manager-report {
+  padding: 8px;
+  margin-top: 8px;
+  background-color: var(--background-secondary);
+  border-radius: 4px;
+}
+
+.vault-manager-error {
+  color: var(--text-error);
+}
+
+.vault-manager-success {
+  color: var(--text-success);
+}
